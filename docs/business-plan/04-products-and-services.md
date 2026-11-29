@@ -4,6 +4,8 @@
 
 Spun sells new and used records. The selection should feel curated and lean toward minimalism, and merchandise is spread throughout an open floor plan with lounge seating and tables.
 
+Before the store opens, the pilot shop sells records and some merchandise in a rented section of Fable Hollow; see [](05-operations-and-location.md#pilot-shop).
+
 TODO: Describe the pricing approach.
 
 TODO: Describe the buying and trade-in policy. Record sourcing and the share of new versus used records are still open.
