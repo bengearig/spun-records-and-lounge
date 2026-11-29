@@ -360,6 +360,17 @@ items:
     status: estimate
     source: "Owner's fill-in sheet, 2026-11-27 (D-33)"
     notes: "Owner's mural length times 8 ft tall, at the owner's price per sq ft."
+  - id: pilot-record-rack
+    category: fixtures
+    level: pilot-shop
+    name: "Record rack (252 records)"
+    low: 239
+    expected: 239
+    high: 239
+    status: estimate
+    owner_input: true
+    source: "Owner's cost table, 2026-11-28 (D-43): https://www.specialtystoreservices.com/product/Vinyl-Record-Rack-for-252-LP-Black"
+    notes: "Holds 252 records: 9 tiers, 4 wide, up to 7 deep. It is not known whether the price includes shipping and sales tax."
   - id: pos-hardware
     category: equipment
     level: base
@@ -514,6 +525,83 @@ items:
     status: estimate
     source: "Owner's fill-in sheet, 2026-11-27 (D-33)"
     notes: "Stocks the display units this level adds."
+  - id: pilot-album-sleeves
+    category: inventory
+    level: pilot-shop
+    name: "Album sleeves with flap (pack of 500)"
+    low: 82
+    expected: 82
+    high: 82
+    status: estimate
+    owner_input: true
+    source: "Owner's cost table, 2026-11-28 (D-43): https://www.bagsunlimited.com/POLYPRO-LP-Sleeve-Readable-Spine-12-11-16-w-x-12-7-16-x-2.0-mil.-Resealable.?quantity=500"
+    notes: "The owner's listed price. It is not known whether the price includes shipping and sales tax."
+  - id: pilot-patches
+    category: inventory
+    level: pilot-shop
+    name: "Clothing patches, 4 in by 4 in (case of 300)"
+    low: 320.4
+    expected: 320.4
+    high: 320.4
+    status: estimate
+    owner_input: true
+    source: "Owner's cost table, 2026-11-28 (D-43): https://www.thestudio.com/custom-patches/embroidered-patches"
+    notes: "The owner's listed price. It is not known whether the price includes shipping and sales tax."
+  - id: pilot-records
+    category: inventory
+    level: pilot-shop
+    name: "Records for the pilot shop"
+    lines:
+      - quantity: input.pilot-record-count
+        unit_price: input.cost-per-album
+    status: estimate
+    owner_input: true
+    source: "Owner's cost table, 2026-11-28 (D-43)"
+    notes: "The owner's cost per album times the record count. It is not known whether the price includes shipping and sales tax."
+  - id: pilot-hoodies
+    category: inventory
+    level: pilot-shop
+    name: "Pullover hoodies (Econscious Organic/Recycled)"
+    lines:
+      - quantity: 12
+        unit_price: 57.70
+    status: estimate
+    owner_input: true
+    source: "Owner's cost table, 2026-11-28 (D-43): https://www.customink.com/products/sweatshirts/hoodies/econscious-organic-recycled-pullover-hoodie/921900?PK=921901"
+    notes: "Twelve at the owner's price each. It is not known whether the price includes shipping and sales tax."
+  - id: pilot-turntable
+    category: inventory
+    level: pilot-shop
+    name: "Turntable for sale (Audio-Technica AT-LP70X)"
+    low: 219
+    expected: 219
+    high: 219
+    status: estimate
+    owner_input: true
+    source: "Owner's cost table, 2026-11-28 (D-43): https://www.audio-technica.com/en-us/at-lp70x"
+    notes: "Stock for sale, not equipment. It is not known whether the price includes shipping and sales tax."
+  - id: pilot-record-brush
+    category: inventory
+    level: pilot-shop
+    name: "Anti-static record brush for sale (AT6011a)"
+    low: 17
+    expected: 17
+    high: 17
+    status: estimate
+    owner_input: true
+    source: "Owner's cost table, 2026-11-28 (D-43): https://www.audio-technica.com/en-us/turntables/turntable-accessories-cleaning/cleaning-accessories/at6011a"
+    notes: "Stock for sale, not equipment. It is not known whether the price includes shipping and sales tax."
+  - id: pilot-speakers
+    category: inventory
+    level: pilot-shop
+    name: "Powered speakers for sale (Edifier R1280DB)"
+    low: 189.99
+    expected: 189.99
+    high: 189.99
+    status: estimate
+    owner_input: true
+    source: "Owner's cost table, 2026-11-28 (D-43): https://us.edifier.com/products/r1280db"
+    notes: "Stock for sale, not equipment. It is not known whether the price includes shipping and sales tax."
   - id: entity-formation
     category: licensing
     level: base
