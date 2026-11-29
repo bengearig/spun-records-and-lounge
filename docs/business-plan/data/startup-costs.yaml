@@ -8,6 +8,8 @@
 # Assumptions:
 # - Floor area is by level (see each level's sqft). No site is chosen (D-11).
 #   Low / expected / high mean price uncertainty at that size, not size.
+# - The pilot shop level is self-funded: it shows with its own total and is
+#   outside the raise.
 # - Seats are a third of the floor area at about 21 sq ft per seat, and each
 #   record display unit holds about 50 records.
 # - Reserve months are added per level (see the levels). Owner pay has its own
@@ -24,6 +26,10 @@
 # - Added utilities or insurance from expansion.
 
 levels:
+  - id: pilot-shop
+    name: "Pilot shop"
+    description: "Sells records and related goods from a rented section of Fable Hollow Coffee and Bookeshoppe, paid for by the owner and outside the raise."
+    self_funded: true
   - id: base
     name: "Base: 1,500 sq ft"
     description: "Opens the record store and listening lounge in 1,500 sq ft with all drinks."
@@ -144,6 +150,11 @@ inputs:
     value: {low: 15, expected: 18, high: 25}
     source: "Owner's fill-in sheet, 2026-11-27 (D-33)"
     notes: "What the shop pays per album, new and used, on average."
+  - id: pilot-record-count
+    name: "Records in the pilot shop's opening stock"
+    value: 125
+    source: "Owner's cost table, 2026-11-28 (D-43)"
+    notes: "The record rack holds 252 records, so there is room to grow."
 
 items:
   - id: security-deposit
