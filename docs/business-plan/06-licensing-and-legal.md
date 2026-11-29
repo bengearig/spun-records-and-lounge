@@ -204,6 +204,14 @@ The owner plans to sell records and related goods in a rented section of Fable H
 >
 > **Verify with:** The Tennessee Department of Revenue, including its guidance for consignees, and an accountant.
 
+### Agreement with Fable Hollow
+
+> **Research (unverified):** General consignment guides say a written agreement should state the commission or fee, who sets prices and discounts, how often sales are paid out, who owns the goods until they sell, an inventory list, how long the arrangement lasts, what happens to unsold goods at the end, returns and markdowns, who bears the loss from theft or damage while the shop has the goods, any required insurance and proof of it, and how either side ends the arrangement. Ownership usually stays with the vendor until the goods sell. The guides found did not cover a monthly rent on top of a share of sales; that would need its own terms.
+>
+> Sources: [LegalZoom: Consignment agreement guide](https://www.legalzoom.com/articles/consignment-agreement-guide), [Shopify: Consignment inventory](https://www.shopify.com/blog/consignment-inventory), [UpCounsel: Consignment store contracts](https://www.upcounsel.com/consignment-store-contracts). These are general business guides, not Tennessee sources.
+>
+> **Verify with:** An attorney who knows Tennessee retail agreements, and Fable Hollow.
+
 ## Leases
 
 The business will lease its space rather than buy. No site is chosen and no lease terms are known.
