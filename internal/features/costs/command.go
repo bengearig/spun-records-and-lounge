@@ -59,6 +59,11 @@ func runTotals(cmd *cobra.Command, args []string) error {
 	writeRange(tw, "Monthly operating", t.Monthly)
 	writeRange(tw, "Reserve", t.Reserve)
 	writeRange(tw, "Total to raise", t.Total)
+	for _, l := range t.Levels {
+		if l.SelfFunded {
+			writeRange(tw, l.Name+" (self-funded)", l.Goal)
+		}
+	}
 	if err := tw.Flush(); err != nil {
 		return err
 	}
@@ -69,6 +74,10 @@ func runTotals(cmd *cobra.Command, args []string) error {
 	tw = newTable(out)
 	writeRow(tw, "Level", "Low", "Expected", "High")
 	for _, l := range t.Levels {
+		if l.SelfFunded {
+			writeRange(tw, l.Name+" total (self-funded)", l.Goal)
+			continue
+		}
 		writeRange(tw, l.Name+" adds", l.Adds)
 		writeRange(tw, l.Name+" goal", l.Goal)
 	}
