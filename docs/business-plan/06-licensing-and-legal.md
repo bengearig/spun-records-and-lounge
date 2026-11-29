@@ -212,6 +212,37 @@ The owner plans to sell records and related goods in a rented section of Fable H
 >
 > **Verify with:** An attorney who knows Tennessee retail agreements, and Fable Hollow.
 
+### Licenses, name, and insurance
+
+> **Research (unverified):** Search results say Tennessee business tax licenses are issued through the county clerk, and inside Knoxville also through the city. Sources describing the 2023 change put the thresholds at no license below 3,000 dollars of gross sales, a minimal activity license from 3,000 to 100,000 dollars, and a standard license above 100,000 dollars; older pages still show 10,000 dollars. For a sole proprietorship, third-party sources say the business name is registered with the county clerk, not the Secretary of State, while an LLC or corporation registers an assumed name with the Secretary of State; the sources differ on details, and a registered name is not a trademark.
+>
+> Sources: [Tennessee Department of Revenue: Obtain a business license](https://www.tn.gov/revenue/for-businesses/for-new-businesses/licenses-permits-registration.html), [Tennessee Department of Revenue: Business licenses overview (BUS-13)](https://revenue.support.tn.gov/hc/en-us/articles/360057134532-BUS-13-Business-Licenses-Overview), [Knox County Clerk: Minimal activity license reclassification](https://knoxcounty.org:443/clerk/pdfs/MinimalActivityLicenseReclassification.pdf), [City of Knoxville: Business license and tax office](https://knoxvilletn.gov/business/business_license_tax_office), [Nolo: Sole proprietorship in Tennessee](https://nolo.com/legal-encyclopedia/how-establish-sole-proprietorship-tennessee.html), [Tennessee Secretary of State: Assumed name instructions](https://tnbear.tn.gov/Ecommerce/AssumedNameInstr.aspx)
+>
+> **Verify with:** The Knox County Clerk, the City of Knoxville business license office, and the Tennessee Department of Revenue.
+
+> **Research (unverified):** The City of Knoxville Police Department's Inspections Unit says a dealer license under Chapter 16, Article VII of the city code is required for businesses that buy items such as precious metals, jewelry, coins, and electronics, and that pawnshops are exempt from it. Whether a business that buys used records is covered was not found.
+>
+> Sources: [City of Knoxville: Dealer license process](https://knoxvilletn.gov/government/city_departments_offices/police_department/field_operations_bureau/inspections_unit/dealer_license_information)
+>
+> **Verify with:** The Knoxville Police Department Inspections Unit.
+
+> **Research (unverified):** Insurance guides say general liability and vendor liability policies generally exclude the vendor's own property, so stolen or damaged inventory needs separate business property or inland marine coverage. Hosts often ask a vendor for a certificate of insurance, and some require to be named as an additional insured. Whether inventory kept in another business's shop is covered, and whether Fable Hollow's own policy covers it, was not found.
+>
+> Sources: [Alkeme: Vendor liability insurance](https://alkemeins.com/blog/vendor-liability-insurance), [Insurance Canopy: Vendor guide to liability insurance](https://insurancecanopy.com/?p=56008), [Insureon: Vendor certificate of liability insurance](https://www.insureon.com/small-business-insurance/certificate-of-liability-insurance/vendor). These are insurance sellers' guides, not Tennessee sources.
+>
+> **Verify with:** An insurance broker, and Fable Hollow's insurer.
+
+Not researched: whether the pilot shop trades under the future business entity (see [](06-licensing-and-legal.md#business-entity)), and product rules for apparel, patches, and electronics.
+
+### Open questions
+
+- Who collects sales tax on pilot shop sales, Fable Hollow or the owner.
+- Whether the owner needs a sales and use tax account or a business license for the pilot shop.
+- Whether the pilot shop trades under the owner's own name or the future business entity.
+- Whether a used-record seller needs a dealer license in Knoxville.
+- Whether the owner's stock is covered by any policy while it is in Fable Hollow.
+- What a written agreement with Fable Hollow would cover.
+
 ## Leases
 
 The business will lease its space rather than buy. No site is chosen and no lease terms are known.
