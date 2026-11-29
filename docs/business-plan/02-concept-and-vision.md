@@ -8,6 +8,15 @@ The owner started Spun because they want a space that promotes local creatives, 
 
 Every decision should reflect [our values](02-concept-and-vision.md#values).
 
+## Pilot Shop
+
+Before opening the store, the owner plans a pilot shop in a rented section of Fable Hollow Coffee and Bookeshoppe, the owner's spouse's shop in ZIP 37918. It sells records and related goods to raise money and build a customer base, and the owner pays for it. See [](05-operations-and-location.md#pilot-shop) for how it works and [](09-financial-plan.md#pilot-shop) for its costs.
+
+### Open questions
+
+- What the pilot shop is meant to prove before the store opens.
+- How the pilot shop's customers carry over to the store.
+
 ## Vision
 
 TODO: Describe what the business looks like in several years.
