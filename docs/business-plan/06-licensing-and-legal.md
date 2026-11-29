@@ -190,6 +190,20 @@ Federal employer obligations, overtime, and hiring costs have not been researche
 - When workers' compensation coverage will be bought.
 - How many employees would be counted toward the threshold once the manager and events coordinator are hired.
 
+## Pilot Shop
+
+The owner plans to sell records and related goods in a rented section of Fable Hollow before the store opens; see [](05-operations-and-location.md#pilot-shop). Fable Hollow handles the staffing and checks out the owner's products like its other merchandise, and the owner pays a monthly rent plus a share of sales, both still to be determined. The rules that apply to selling inside another business have not been confirmed.
+
+### Sales tax
+
+> **Research (unverified):** Search results say that in Tennessee a dealer is generally responsible for collecting sales tax from customers and sending it to the Department of Revenue. Registering for a sales and use tax account is free and is done online, and a registered retailer is automatically issued a certificate of resale, which lets the business buy goods for resale without paying sales tax on them. The Department has an industry manual for auctioneers and consignees about when a consignee is the dealer that collects the tax; the excerpts found suggest that when the consignor is disclosed the consignee may not have to collect, but the excerpts were cut off and the conditions were not confirmed. A Department letter ruling about a business that sold other vendors' goods on their behalf is the closest analogy found; it binds only the taxpayer it addresses, and its facts differ from this arrangement. Third-party tax sites put the combined sales tax rate in Knoxville at 9.25 percent, made up of 7 percent state tax and 2.25 percent Knox County tax; other parts of Knox County may differ.
+>
+> Not found: any Department statement on who collects the tax when a vendor rents a section of another shop and the shop checks out the customer.
+>
+> Sources: [Tennessee Department of Revenue: Sales and use tax account registration (SUT-10)](https://revenue.support.tn.gov/hc/en-us/articles/360058139252-SUT-10-Sales-and-Use-Tax-Account-Registering-for-an-Account), [Tennessee Department of Revenue: Resale certificate](https://www.tn.gov/revenue/taxes/sales-and-use-tax/exemptions-certificates-credits/resale-certificate.html), [Tennessee Department of Revenue: Industry-specific tax manual for auctioneers and consignees](https://www.tn.gov/content/dam/tn/revenue/documents/tax_manuals/Industry-Specific-Tax-Manual-Auctioneers-Consignees.pdf), [Tennessee Department of Revenue: Letter ruling 15-02](https://www.tn.gov/content/dam/tn/revenue/documents/rulings/sales/15-02.pdf), [Avalara: Knoxville sales tax rate](https://www.avalara.com/us/en/taxrates/state-rates/tennessee/cities/knoxville.html), [Sales Tax Handbook: Knoxville](https://www.salestaxhandbook.com/tennessee/rates/knoxville). The rate pages are third-party sites.
+>
+> **Verify with:** The Tennessee Department of Revenue, including its guidance for consignees, and an accountant.
+
 ## Leases
 
 The business will lease its space rather than buy. No site is chosen and no lease terms are known.
