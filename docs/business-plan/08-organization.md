@@ -18,6 +18,8 @@ The owner describes their strengths as strong customer service, an eye for desig
 
 The concept for Spun came from the owner's spouse, as a good fit for the owner. The owner first wanted a food truck, but the work was not what they wanted. The owner wants a space that promotes local creatives, fosters community, offers a safe and relaxing atmosphere, and goes above and beyond to serve record collectors. The support the owner's spouse gives is described in [](08-organization.md#advisors).
 
+The owner's spouse owns Fable Hollow Coffee and Bookeshoppe, where the owner plans a pilot shop before the store opens; see [](02-concept-and-vision.md#pilot-shop).
+
 Spun is the owner's full-time job for as long as needed. The owner expects to pursue other business endeavors in the future as the possibility arises.
 
 ### Open questions
@@ -47,7 +49,7 @@ At opening the owner performs every role. Roles are added in the order below as 
 
 ## Advisors
 
-The owner has informal support from the owner's spouse, who is not named in this plan. The spouse owns a cafe and shares first-hand knowledge of running one. The owner describes the spouse as excellent at running events across a variety of venue types, and the spouse will coach the owner on events. The spouse also has connections to local artists. This is informal support, not a named advisor, owner, or employee.
+The owner has informal support from the owner's spouse, who is not named in this plan. The spouse owns Fable Hollow Coffee and Bookeshoppe and shares first-hand knowledge of running a shop like it. The owner describes the spouse as excellent at running events across a variety of venue types, and the spouse will coach the owner on events. The spouse also has connections to local artists. This is informal support, not a named advisor, owner, or employee. The owner rents a section of the spouse's shop for the pilot shop; see [](05-operations-and-location.md#pilot-shop).
 
 TODO: Owner, please name any other mentors or advisors who support the business, beyond the spouse.
 

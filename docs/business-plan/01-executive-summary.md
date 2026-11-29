@@ -2,7 +2,7 @@
 
 ## Concept
 
-Spun Records and Lounge is a new and used record store with lounge seating and tables in an open floor plan, planned for Knoxville, Tennessee, with the final site still undecided. It sells records, apparel, artwork, audio gear, and small items such as patches, pins, and stickers. Drinks are sold at the checkout counter, with no bar and no bartender. Music always comes from full records on the turntable or from live performances, and events promote the arts, especially locally. The space aims to be a safe, friendly, calming community space with a retro, groovy look. See [](02-concept-and-vision.md#mission) for the mission.
+Spun Records and Lounge is a new and used record store with lounge seating and tables in an open floor plan, planned for Knoxville, Tennessee, with the final site still undecided. It sells records, apparel, artwork, audio gear, and small items such as patches, pins, and stickers. Drinks are sold at the checkout counter, with no bar and no bartender. Music always comes from full records on the turntable or from live performances, and events promote the arts, especially locally. The space aims to be a safe, friendly, calming community space with a retro, groovy look. See [](02-concept-and-vision.md#mission) for the mission. A pilot shop in a rented section of the owner's spouse's shop, Fable Hollow Coffee and Bookeshoppe, comes first; see [](02-concept-and-vision.md#pilot-shop).
 
 ## Opportunity
 
@@ -20,7 +20,7 @@ See [](03-market-analysis.md#competitors) and [](03-market-analysis.md#trends) f
 
 ## Ask
 
-Spun is planned in stages, with a base version funded first and stretch goals added as it becomes possible. The estimated amount to open the base is {{costs:goal.base}}, and the estimated amount with every stretch goal is {{costs:total}}. See [](09-financial-plan.md#funding-goals) for each goal and [](09-financial-plan.md#startup-costs) for what each level adds.
+Spun is planned in stages, with a base version funded first and stretch goals added as it becomes possible. The estimated amount to open the base is {{costs:goal.base}}, and the estimated amount with every stretch goal is {{costs:total}}. See [](09-financial-plan.md#funding-goals) for each goal and [](09-financial-plan.md#startup-costs) for what each level adds. A pilot shop that the owner pays for comes first and is not part of these amounts; see [](09-financial-plan.md#pilot-shop).
 
 ```costs
 goals
@@ -52,5 +52,6 @@ The sales level at which the business covers its costs is derived in [](09-finan
 - A calming community space with a retro, groovy look.
 - Hemp-derived THC drinks are intended but depend on unresolved federal and state licensing; see [](06-licensing-and-legal.md#hemp-drink-licensing).
 - Owner-operated at opening, with staff hired as the business can support them; see [](08-organization.md#roles).
+- A pilot shop in a rented section of the owner's spouse's shop comes first; see [](05-operations-and-location.md#pilot-shop).
 
 TODO: No timeline has been given. Add the key milestones here.
