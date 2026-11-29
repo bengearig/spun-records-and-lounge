@@ -181,7 +181,7 @@ func (r *resolver) Lookup(kind, id, field string, m Member) (*big.Rat, error) {
 			return big.NewRat(int64(sqft), 1), nil
 		}
 		prev := 0
-		if i > 0 {
+		if start, _ := r.d.groupBounds(i); i > start {
 			if prev = r.d.Levels[i-1].Sqft; prev <= 0 {
 				return nil, fmt.Errorf("level %q has no sqft", r.d.Levels[i-1].ID)
 			}

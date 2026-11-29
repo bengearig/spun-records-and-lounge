@@ -24,7 +24,7 @@ func (d *Data) validateRefs(inputIDs, itemIDs map[string]bool, levelIdx map[stri
 				if d.Levels[i].Sqft <= 0 {
 					return fmt.Errorf("%s: %s: level %q has no sqft for %s", who, where, r.ID, r)
 				}
-				if r.Field == "added_sqft" && i > 0 && d.Levels[i-1].Sqft <= 0 {
+				if start, _ := d.groupBounds(i); r.Field == "added_sqft" && i > start && d.Levels[i-1].Sqft <= 0 {
 					return fmt.Errorf("%s: %s: level %q has no sqft for %s", who, where, d.Levels[i-1].ID, r)
 				}
 			}

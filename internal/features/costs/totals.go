@@ -64,6 +64,7 @@ type LevelTotal struct {
 	ID, Name                            string
 	Items, Monthly, Reserve, Goal, Adds Range
 	ReserveMonths                       ReserveMonths
+	SelfFunded                          bool
 }
 
 // Totals is every total derived from the data.
@@ -71,6 +72,7 @@ type Totals struct {
 	Categories                       []CategoryTotal
 	Levels                           []LevelTotal
 	Startup, Monthly, Reserve, Total Range
+	SelfFunded                       Range
 }
 
 // Totals computes the totals on demand.
@@ -85,11 +87,21 @@ func (d *Data) Totals() (Totals, error) {
 	t.Levels = make([]LevelTotal, len(d.Levels))
 	for i, l := range d.Levels {
 		levelIdx[l.ID] = i
-		t.Levels[i] = LevelTotal{ID: l.ID, Name: l.Name}
+		t.Levels[i] = LevelTotal{ID: l.ID, Name: l.Name, SelfFunded: l.SelfFunded}
 	}
+	nSelf := d.selfFundedCount()
 
 	for _, it := range d.Items {
 		var err error
+		funded := levelIdx[it.Level] >= nSelf
+		if !funded {
+			if i, ok := levelIdx[it.Level]; ok {
+				if t.Levels[i].Items, err = t.Levels[i].Items.Add(itemRange(it)); err != nil {
+					return Totals{}, fmt.Errorf("totaling level %q items: %w", it.Level, err)
+				}
+			}
+			continue
+		}
 		if i, ok := catIdx[it.Category]; ok {
 			if t.Categories[i].Range, err = t.Categories[i].Range.Add(itemRange(it)); err != nil {
 				return Totals{}, fmt.Errorf("totaling category %q: %w", it.Category, err)
@@ -128,6 +140,10 @@ func (d *Data) Totals() (Totals, error) {
 	for i, l := range d.Levels {
 		lt := &t.Levels[i]
 		var err error
+		if i == nSelf {
+			runItems, runMonthly, runPlain, prevGoal = Range{}, Range{}, Range{}, Range{}
+			runMonths = ReserveMonths{}
+		}
 		if runItems, err = runItems.Add(lt.Items); err != nil {
 			return Totals{}, fmt.Errorf("totaling level %q: %w", l.ID, err)
 		}
@@ -171,13 +187,38 @@ func (d *Data) Totals() (Totals, error) {
 		last := t.Levels[n-1]
 		t.Monthly, t.Reserve, t.Total = last.Monthly, last.Reserve, last.Goal
 	}
+	if nSelf > 0 {
+		t.SelfFunded = t.Levels[nSelf-1].Goal
+	}
 	return t, nil
 }
 
-// itemMonthsThrough is an item's running reserve months through level index n.
+// selfFundedCount is the number of leading self-funded levels.
+func (d *Data) selfFundedCount() int {
+	n := 0
+	for n < len(d.Levels) && d.Levels[n].SelfFunded {
+		n++
+	}
+	return n
+}
+
+// groupBounds returns the level index range [start, end) of the group,
+// self-funded or funded, that contains level index i.
+func (d *Data) groupBounds(i int) (start, end int) {
+	n := d.selfFundedCount()
+	if i < n {
+		return 0, n
+	}
+	return n, len(d.Levels)
+}
+
+// itemMonthsThrough is an item's running reserve months through level index n,
+// counting only the levels of the item's own group.
 func (d *Data) itemMonthsThrough(it Item, n int) ReserveMonths {
 	var run ReserveMonths
-	for i := 0; i <= n && i < len(d.Levels); i++ {
+	_, at, _ := d.Level(it.Level)
+	start, end := d.groupBounds(at)
+	for i := start; i <= n && i < end; i++ {
 		m := d.Levels[i].ReserveMonths
 		if it.ReserveMonths != nil {
 			m = it.ReserveMonths[d.Levels[i].ID]
@@ -189,9 +230,12 @@ func (d *Data) itemMonthsThrough(it Item, n int) ReserveMonths {
 	return run
 }
 
-// ItemReserveMonths returns an item's running reserve months through the last level.
+// ItemReserveMonths returns an item's running reserve months through the last
+// level of its group.
 func (d *Data) ItemReserveMonths(it Item) ReserveMonths {
-	return d.itemMonthsThrough(it, len(d.Levels)-1)
+	_, at, _ := d.Level(it.Level)
+	_, end := d.groupBounds(at)
+	return d.itemMonthsThrough(it, end-1)
 }
 
 // Category returns the category with the given id.
