@@ -113,6 +113,12 @@ func (d *Data) validate() error {
 		if r.Low > r.Expected || r.Expected > r.High {
 			return fmt.Errorf("%s: reserve_months must satisfy low <= expected <= high", who)
 		}
+		if l.SelfFunded && i > 0 && !d.Levels[i-1].SelfFunded {
+			return fmt.Errorf("%s: self-funded levels must come before every funded level", who)
+		}
+	}
+	if last := len(d.Levels) - 1; d.Levels[last].SelfFunded {
+		return fmt.Errorf("%s: at least one level must not be self-funded", label("level", "levels", last, d.Levels[last].ID))
 	}
 
 	cats := map[string]bool{}
@@ -206,7 +212,7 @@ func (d *Data) validate() error {
 					return fmt.Errorf("%s: expected must not exceed high", who)
 				}
 			}
-			if err := validateItemReserve(who, it, monthly, levelIdx); err != nil {
+			if err := validateItemReserve(who, it, monthly, levelIdx, d.Levels); err != nil {
 				return err
 			}
 		}
@@ -224,7 +230,7 @@ func (d *Data) validate() error {
 	return d.validateCycles()
 }
 
-func validateItemReserve(who string, it Item, monthly bool, levelIdx map[string]int) error {
+func validateItemReserve(who string, it Item, monthly bool, levelIdx map[string]int, levels []Level) error {
 	if it.ReserveMonths == nil {
 		return nil
 	}
@@ -233,6 +239,9 @@ func validateItemReserve(who string, it Item, monthly bool, levelIdx map[string]
 	}
 	if len(it.ReserveMonths) == 0 {
 		return fmt.Errorf("%s: reserve_months must not be empty", who)
+	}
+	if levels[levelIdx[it.Level]].SelfFunded {
+		return fmt.Errorf("%s: reserve_months is not allowed at self-funded level %q", who, it.Level)
 	}
 	keys := make([]string, 0, len(it.ReserveMonths))
 	for k := range it.ReserveMonths {
@@ -243,6 +252,9 @@ func validateItemReserve(who string, it Item, monthly bool, levelIdx map[string]
 		i, ok := levelIdx[k]
 		if !ok {
 			return fmt.Errorf("%s: reserve_months has unknown level %q", who, k)
+		}
+		if levels[i].SelfFunded {
+			return fmt.Errorf("%s: reserve_months names self-funded level %q", who, k)
 		}
 		if i < levelIdx[it.Level] {
 			return fmt.Errorf("%s: reserve_months level %q comes before the item's level %q", who, k, it.Level)

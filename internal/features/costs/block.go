@@ -115,6 +115,11 @@ func buildCategories(d *Data, _ map[string]string) (table, error) {
 		row("Cash reserve", rangeCells(t.Reserve)...),
 		row("Total to raise", rangeCells(t.Total)...),
 	)
+	for _, l := range t.Levels {
+		if l.SelfFunded {
+			tb.rows = append(tb.rows, row(l.Name+" (self-funded)", rangeCells(l.Goal)...))
+		}
+	}
 	return tb, nil
 }
 
@@ -151,7 +156,7 @@ func buildItems(d *Data, opts map[string]string) (table, error) {
 			continue
 		}
 		for _, it := range d.Items {
-			if it.Category != c.ID || (hasLevel && it.Level != levelID) {
+			if it.Category != c.ID || (hasLevel && it.Level != levelID) || (!hasLevel && d.selfFundedLevel(it.Level)) {
 				continue
 			}
 			status := it.Status
@@ -256,6 +261,9 @@ func buildReserve(d *Data, _ map[string]string) (table, error) {
 	}
 	tb := table{head: []cell{head("Item"), head("Level"), numHead("Reserve months"), numHead("Low"), numHead("Expected"), numHead("High")}}
 	for _, it := range d.Monthly {
+		if d.selfFundedLevel(it.Level) {
+			continue
+		}
 		levelName := it.Level
 		if l, _, ok := d.Level(it.Level); ok {
 			levelName = l.Name
@@ -276,6 +284,9 @@ func buildLevelRanges(d *Data, pick func(LevelTotal) Range) (table, error) {
 	}
 	tb := table{head: []cell{head("Level"), numHead("Low"), numHead("Expected"), numHead("High")}}
 	for _, l := range t.Levels {
+		if l.SelfFunded {
+			continue
+		}
 		tb.rows = append(tb.rows, row(l.Name, rangeCells(pick(l))...))
 	}
 	return tb, nil
@@ -307,7 +318,7 @@ func buildLevel(d *Data, opts map[string]string) (table, error) {
 	}
 	lt := t.Levels[idx]
 	added := lt.Reserve
-	if idx > 0 {
+	if idx > 0 && !lt.SelfFunded {
 		if added, err = lt.Reserve.Sub(t.Levels[idx-1].Reserve); err != nil {
 			return table{}, err
 		}
@@ -327,6 +338,15 @@ func buildLevel(d *Data, opts map[string]string) (table, error) {
 	}
 	total := func(name string, r Range) []cell {
 		return append(row(name, rangeCells(r)...), txt(""))
+	}
+	if lt.SelfFunded {
+		tb.rows = append(tb.rows,
+			total("Items subtotal", lt.Items),
+			total("Monthly costs (per month)", lt.Monthly),
+			total("Reserve", lt.Reserve),
+			total("Total (self-funded)", lt.Goal),
+		)
+		return tb, nil
 	}
 	tb.rows = append(tb.rows,
 		total("Items subtotal", lt.Items),
@@ -416,3 +436,9 @@ func (configured) Styles() string {
 func (configured) HeadHTML() string { return "" }
 
 func (configured) Scripts() string { return "" }
+
+// selfFundedLevel reports whether id names a self-funded level.
+func (d *Data) selfFundedLevel(id string) bool {
+	l, _, ok := d.Level(id)
+	return ok && l.SelfFunded
+}

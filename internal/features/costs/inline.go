@@ -110,6 +110,9 @@ func resolve(d *Data, path string) (string, error) {
 		default:
 			rng = t.Monthly
 		}
+	case "selffunded":
+		rest = parts[1:]
+		rng = t.SelfFunded
 	case "category", "item", "level", "goal":
 		if len(parts) < 2 {
 			return "", fmt.Errorf("unknown path %q", path)
@@ -136,6 +139,9 @@ func resolve(d *Data, path string) (string, error) {
 			_, i, ok := d.Level(id)
 			if !ok {
 				return "", fmt.Errorf("unknown level %q", id)
+			}
+			if parts[0] == "goal" && t.Levels[i].SelfFunded {
+				return "", fmt.Errorf("level %q is self-funded and has no goal; use level.%s", id, id)
 			}
 			if parts[0] == "level" {
 				rng = t.Levels[i].Adds

@@ -79,13 +79,15 @@ func (l *Line) UnmarshalYAML(n *yaml.Node) error {
 	return nil
 }
 
-// Level is a funding level; the first is the base.
+// Level is a funding level; the first funded level is the base. A
+// self-funded level is paid for by the owner and is left out of the goals.
 type Level struct {
 	ID            string        `yaml:"id"`
 	Name          string        `yaml:"name"`
 	Description   string        `yaml:"description"`
 	Sqft          int           `yaml:"sqft"`
 	ReserveMonths ReserveMonths `yaml:"reserve_months"`
+	SelfFunded    bool          `yaml:"self_funded"`
 }
 
 // ReserveMonths is the months of reserve a level adds.
