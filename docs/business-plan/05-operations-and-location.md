@@ -56,3 +56,20 @@ Counter staff, then a manager, then an events coordinator are added as the busin
 - Who closes when more than one person is working.
 - How events change who is needed.
 - What the owner does during the pre-shift and post-shift time.
+
+## Pilot Shop
+
+Before the store opens, the owner plans a pilot shop to raise money and build a customer base. The owner rents a section of Fable Hollow Coffee and Bookeshoppe, the owner's spouse's shop at 2910 Tazewell Pike, Suites A and B, Knoxville, TN 37918, and sells there.
+
+Fable Hollow is open Tuesday to Friday from 8am to 7pm, Saturday from 9am to 7pm, and Sunday from 10am to 5pm. Fable Hollow handles the staffing for the pilot shop and checks out the owner's products the same as any other merchandise in its shop.
+
+The pilot shop uses a tiered record rack that holds up to 252 records, in nine tiers, four wide and up to seven deep. The opening stock of records is well under that capacity, so the rack has room to grow. Records go in sleeves with a flap. The pilot shop also sells hoodies, patches, a turntable, powered speakers, and a record brush. Its costs are in [](09-financial-plan.md#pilot-shop).
+
+### Open questions
+
+- When the pilot shop starts and how long it runs before the store opens.
+- The size of the rented section, and whether Fable Hollow is open on Mondays.
+- The monthly rent and the share of sales, and whether there is a written agreement.
+- How and when Fable Hollow pays the owner for sales.
+- How the owner restocks and counts the stock.
+- Which pilot shop assets carry over to the store.
