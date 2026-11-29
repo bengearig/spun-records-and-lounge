@@ -14,6 +14,18 @@ categories
 >
 > **Verify with:** Supplier quotes, a local general contractor bid, a commercial real estate broker, and an insurance broker.
 
+### Pilot shop
+
+Before the store opens, the owner plans a pilot shop: a rented section of Fable Hollow Coffee and Bookeshoppe, the owner's spouse's shop, where the owner sells records and related goods to raise money and build a customer base.
+
+The owner pays for the pilot shop, so it is separate from the amounts to raise above. Its one-time costs are {{costs:level.pilot-shop}}, and it has its own line in the table above.
+
+```costs
+level id=pilot-shop
+```
+
+The prices come from the owner's cost table and are listed prices, not quotes. Rent is a monthly amount plus a share of sales. Both are still to be determined, so the table counts no rent.
+
 ### What each level adds
 
 Each level builds on the one before it, so the base is funded first and each stretch goal adds to it.
@@ -73,6 +85,10 @@ reserve
 - Budgets for the opening event and initial marketing.
 - Whether domain and hosting costs for the website should be counted.
 - Whether music licensing is needed; see [](06-licensing-and-legal.md#music-licensing).
+- The pilot shop's monthly rent and share of sales.
+- Whether the pilot shop's listed prices include shipping and sales tax.
+- When the pilot shop starts and how long it runs.
+- Which pilot shop assets carry over to the store.
 - Whether the hemp license fees apply; see [](06-licensing-and-legal.md#hemp-drink-licensing).
 
 ## Revenue Model
