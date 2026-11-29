@@ -147,7 +147,10 @@ never typed by hand. The directives below insert them.
 Unknown fields are errors. Every `id` is a lowercase slug (letters, digits, hyphens).
 
 ```yaml
-levels:                     # ordered; the first is the base; at least one
+levels:                     # ordered; the first funded level is the base; at least one funded level
+#  - id: pilot              # a self-funded level goes first, before every funded level
+#    name: "Pilot shop"
+#    self_funded: true      # paid for by the owner: shown with its own total, outside the goals and the raise
   - id: base                # slug
     name: "Base: 1,500 sq ft"
     description: ""         # optional free text
@@ -227,6 +230,7 @@ items:
 | `level`              | Required on every item and monthly item. An item belongs to exactly one level.                       |
 | `status`             | `estimate`, `quote`, or `paid`.                                                                      |
 | `owner_input`        | `true` when the owner still has to supply the real amount. Defaults to `false`.                      |
+| `self_funded`        | On a level, optional, default `false`. A self-funded level must come before every funded level, and at least one level must be funded. The level is shown with its own total and is left out of the goals and the total to raise. A monthly item may not name a self-funded level in its `reserve_months`, and an item at a self-funded level may not carry `reserve_months` of its own. |
 | `reserve_months`     | On a level: the months of reserve that level adds, as `low`, `expected`, and `high` whole months. On a monthly item: a map from level id to the months that level adds for the item, replacing the level schedule for that item. |
 | `low`, `expected`, `high` | The range for an item, with `low <= expected <= high`. For a monthly item, the range is per month. |
 
@@ -267,8 +271,8 @@ by zero are errors, and so is a reference cycle among items and inputs. The deri
 
 #### Funding levels
 
-Levels stage the plan like stretch goals: the first level is the base, and later levels are ordered stretch goals. Each
-level has an `Adds` figure and a cumulative `Goal`:
+Levels stage the plan like stretch goals: the first funded level is the base, and later levels are ordered stretch goals.
+Each level has an `Adds` figure and a cumulative `Goal`:
 
 | Figure   | Meaning                                                                                           |
 | -------- | ------------------------------------------------------------------------------------------------- |
@@ -280,18 +284,26 @@ every monthly item at that level or earlier that follows the level schedule, plu
 `reserve_months`, the item's amount times that item's own running months through the level. Because amounts and months are never negative, a goal never decreases from
 one level to the next.
 
+A self-funded level is totaled on its own, apart from the funded levels. The self-funded levels are totaled in order with
+the same rules, so a self-funded level's `Goal` is its own cumulative total and its `Adds` is the change from the previous
+self-funded level. The funded levels start again from zero: nothing from a self-funded level reaches the base, whose
+`Adds` equals its `Goal`. Reserve months at a level count only the levels in the same group.
+
 #### Totals
 
 | Path              | Figure                                                          |
 | ----------------- | --------------------------------------------------------------- |
-| `startup`         | All one-time items, across every level.                         |
+| `startup`         | All one-time items, across every funded level.                  |
 | `monthly`         | Monthly operating cost at the last level.                       |
 | `reserve`         | Reserve at the last level.                                      |
 | `total`           | `startup` plus `reserve`: the last level's goal.                |
-| `category.<id>`   | One category's items across every level.                        |
-| `item.<id>`       | One item or monthly item.                                       |
+| `selffunded`      | The total of the self-funded levels: the last one's own total (zero when there is none). |
+| `category.<id>`   | One category's funded items.                                    |
+| `item.<id>`       | One item or monthly item, at any level.                         |
 | `level.<id>`      | What that level adds.                                           |
-| `goal.<id>`       | The cumulative goal to reach that level.                        |
+| `goal.<id>`       | The cumulative goal to reach that level. An error for a self-funded level, which has no goal: use `level.<id>`. |
+
+`startup`, `monthly`, `reserve`, `total`, and `category.<id>` cover funded levels only.
 
 #### Inline figures
 
@@ -319,12 +331,12 @@ items category=space level=base source=true
 
 | Kind         | Columns                                       | Rows                                                                                                   |
 | ------------ | --------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
-| `categories` | Category, Low, Expected, High                 | One per category, then `Startup subtotal`, `Cash reserve`, and `Total to raise`.                       |
-| `items`      | Item, Low, Expected, High, Status             | Items in category order. Options: `category=<id>`, `level=<id>`, `source=true` to add a Source column, and `basis=true` to add a Basis column (after Status, before Source) listing each line as `[label: ]quantity x unit price[ ÷ divisor]`. |
-| `reserve`    | Item, Level, Reserve months, Low, Expected, High | One per monthly item (amounts per month, with the item's total reserve months), then `Monthly total` and `Reserve`. |
-| `goals`      | Level, Low, Expected, High                    | One per level, showing its cumulative goal.                                                            |
-| `adds`       | Level, Low, Expected, High                    | One per level, showing what it adds.                                                                   |
-| `level`      | Item, Low, Expected, High, Status             | The items of one level, then `Items subtotal`, `Added reserve`, `Adds`, and `Goal`. Requires `id=<level id>`. |
+| `categories` | Category, Low, Expected, High                 | One per category, then `Startup subtotal`, `Cash reserve`, and `Total to raise`, all funded only; then one `<level name> (self-funded)` row per self-funded level. |
+| `items`      | Item, Low, Expected, High, Status             | Items in category order. Without `level`, only items at funded levels; `level=<id>` also works for a self-funded level. Options: `category=<id>`, `level=<id>`, `source=true` to add a Source column, and `basis=true` to add a Basis column (after Status, before Source) listing each line as `[label: ]quantity x unit price[ ÷ divisor]`. |
+| `reserve`    | Item, Level, Reserve months, Low, Expected, High | One per monthly item (amounts per month, with the item's total reserve months), then `Monthly total` and `Reserve`. Funded levels only. |
+| `goals`      | Level, Low, Expected, High                    | One per funded level, showing its cumulative goal.                                                     |
+| `adds`       | Level, Low, Expected, High                    | One per funded level, showing what it adds.                                                            |
+| `level`      | Item, Low, Expected, High, Status             | The items of one level, then `Items subtotal`, `Added reserve`, `Adds`, and `Goal`. Requires `id=<level id>`. For a self-funded level the rows are `Items subtotal`, `Monthly costs (per month)`, `Reserve`, and `Total (self-funded)`. |
 
 Text from the data file is HTML-escaped, and money cells are right aligned.
 
@@ -350,8 +362,8 @@ bad `costs` block reports its line for an unknown kind or option, an unknown id,
 spun costs totals <bundle-dir>
 ```
 
-Prints each category, the startup subtotal, monthly operating cost, reserve, and total to raise, then what each level
-adds and its goal. It requires `costs` to be enabled in the bundle and exits non-zero with the error if the data file is
+Prints each category, the startup subtotal, monthly operating cost, reserve, and total to raise, then what each funded
+level adds and its goal, with a row for each self-funded level and its own total. It requires `costs` to be enabled in the bundle and exits non-zero with the error if the data file is
 invalid.
 
 ### Links between documents and headings
