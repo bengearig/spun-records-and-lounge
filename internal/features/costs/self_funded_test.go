@@ -137,3 +137,85 @@ func TestSelfFundedAddedSqft(t *testing.T) {
 		}
 	}
 }
+
+func sfRow(name, low, exp, high string) string {
+	return `<tr><td>` + name + `</td><td class="num">` + low + `</td><td class="num">` + exp + `</td><td class="num">` + high + `</td></tr>`
+}
+
+func TestBlockSelfFunded(t *testing.T) {
+	render := func(body string) string { return renderBlock(t, selfFundedYAML, body) }
+
+	html := render("categories")
+	if !strings.HasSuffix(strings.TrimSpace(strings.SplitN(html, "</tbody>", 2)[0]),
+		sfRow("Total to raise", "$1,165.50", "$1,810", "$2,475")+"\n"+sfRow("Pilot (self-funded)", "$115", "$125", "$135")) {
+		t.Errorf("categories = %q, want Pilot (self-funded) row after Total to raise", html)
+	}
+
+	html = render("items")
+	for _, n := range []string{"A one", "A two", "B one"} {
+		if !strings.Contains(html, "<td>"+n+"</td>") {
+			t.Errorf("items lacks %s: %q", n, html)
+		}
+	}
+	for _, n := range []string{"P one", "P two"} {
+		if strings.Contains(html, n) {
+			t.Errorf("items has %s: %q", n, html)
+		}
+	}
+
+	html = render("items level=pilot")
+	if rowCount(html) != 2 || strings.Index(html, "P one") > strings.Index(html, "P two") || !strings.Contains(html, "P one") {
+		t.Errorf("items level=pilot = %q, want P one then P two", html)
+	}
+
+	html = render("reserve")
+	if strings.Contains(html, "P month") || !strings.Contains(html, "M one") || !strings.Contains(html, "M two") {
+		t.Errorf("reserve = %q, want M one and M two only", html)
+	}
+	wantRows(t, html, `<tr><td>Monthly total</td><td></td><td></td><td class="num">$15</td><td class="num">$25</td><td class="num">$35</td></tr>`)
+
+	for _, kind := range []string{"goals", "adds"} {
+		html = render(kind)
+		if rowCount(html) != 2 || strings.Contains(html, "Pilot") || !strings.Contains(html, "<td>Base</td>") || !strings.Contains(html, "<td>Plus</td>") {
+			t.Errorf("%s = %q, want Base and Plus rows only", kind, html)
+		}
+	}
+
+	html = render("level id=pilot")
+	st := func(name, low, exp, high string) string {
+		return strings.Replace(sfRow(name, low, exp, high), "</tr>", "<td>estimate</td></tr>", 1)
+	}
+	tot := func(name, low, exp, high string) string {
+		return strings.Replace(sfRow(name, low, exp, high), "</tr>", "<td></td></tr>", 1)
+	}
+	want := "<tbody>\n" +
+		st("P one", "$10", "$20", "$30") + "\n" +
+		st("P two", "$5", "$5", "$5") + "\n" +
+		tot("Items subtotal", "$15", "$25", "$35") + "\n" +
+		tot("Monthly costs (per month)", "$100", "$100", "$100") + "\n" +
+		tot("Reserve", "$100", "$100", "$100") + "\n" +
+		tot("Total (self-funded)", "$115", "$125", "$135") + "\n</tbody>"
+	if !strings.Contains(html, want) {
+		t.Errorf("level id=pilot = %q, want containing %q", html, want)
+	}
+}
+
+func TestInlineSelfFunded(t *testing.T) {
+	for md, want := range map[string]string{
+		"{{costs:level.pilot}}":         "$115 to $135",
+		"{{costs:selffunded.expected}}": "$125",
+		"{{costs:total}}":               "$1,165.50 to $2,475",
+	} {
+		docs, err := assemble(t, selfFundedYAML, md+"\n")
+		if err != nil {
+			t.Fatalf("%s: %v", md, err)
+		}
+		if !strings.Contains(docs[0].HTML, want) {
+			t.Errorf("%s = %q, want containing %q", md, docs[0].HTML, want)
+		}
+	}
+	_, err := assemble(t, selfFundedYAML, "{{costs:goal.pilot}}\n")
+	if err == nil || !strings.Contains(err.Error(), "self-funded") || !strings.Contains(err.Error(), "level.pilot") {
+		t.Errorf("goal.pilot error = %v, want self-funded error pointing to level.pilot", err)
+	}
+}
