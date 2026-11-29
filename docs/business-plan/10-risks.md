@@ -20,6 +20,18 @@ Staffing risks:
 >
 > **Confirm with:** The owner.
 
+Pilot shop risks:
+
+- The pilot shop depends on Fable Hollow's staff and checkout, so sales records and stock counts depend on Fable Hollow.
+- The owner's stock sits in another business's shop and may not be covered by any policy.
+- An arrangement within the family without a written agreement can leave rent, payouts, and responsibilities unclear.
+- Who collects sales tax is not settled; see [](06-licensing-and-legal.md#pilot-shop).
+- A small, short pilot may raise little and may not predict how the store will do.
+
+> **Suggestion (to confirm):** Options the owner has not decided include a written agreement with Fable Hollow, a regular stock count with Fable Hollow's staff, a sales report on a fixed schedule, and a review point or end date for the pilot shop.
+>
+> **Confirm with:** The owner.
+
 ### Open questions
 
 - Who covers the owner during illness or time off?

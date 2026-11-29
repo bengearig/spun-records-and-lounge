@@ -190,6 +190,59 @@ Federal employer obligations, overtime, and hiring costs have not been researche
 - When workers' compensation coverage will be bought.
 - How many employees would be counted toward the threshold once the manager and events coordinator are hired.
 
+## Pilot Shop
+
+The owner plans to sell records and related goods in a rented section of Fable Hollow before the store opens; see [](05-operations-and-location.md#pilot-shop). Fable Hollow handles the staffing and checks out the owner's products like its other merchandise, and the owner pays a monthly rent plus a share of sales, both still to be determined. The rules that apply to selling inside another business have not been confirmed.
+
+### Sales tax
+
+> **Research (unverified):** Search results say that in Tennessee a dealer is generally responsible for collecting sales tax from customers and sending it to the Department of Revenue. Registering for a sales and use tax account is free and is done online, and a registered retailer is automatically issued a certificate of resale, which lets the business buy goods for resale without paying sales tax on them. The Department has an industry manual for auctioneers and consignees about when a consignee is the dealer that collects the tax; the excerpts found suggest that when the consignor is disclosed the consignee may not have to collect, but the excerpts were cut off and the conditions were not confirmed. A Department letter ruling about a business that sold other vendors' goods on their behalf is the closest analogy found; it binds only the taxpayer it addresses, and its facts differ from this arrangement. Third-party tax sites put the combined sales tax rate in Knoxville at 9.25 percent, made up of 7 percent state tax and 2.25 percent Knox County tax; other parts of Knox County may differ.
+>
+> Not found: any Department statement on who collects the tax when a vendor rents a section of another shop and the shop checks out the customer.
+>
+> Sources: [Tennessee Department of Revenue: Sales and use tax account registration (SUT-10)](https://revenue.support.tn.gov/hc/en-us/articles/360058139252-SUT-10-Sales-and-Use-Tax-Account-Registering-for-an-Account), [Tennessee Department of Revenue: Resale certificate](https://www.tn.gov/revenue/taxes/sales-and-use-tax/exemptions-certificates-credits/resale-certificate.html), [Tennessee Department of Revenue: Industry-specific tax manual for auctioneers and consignees](https://www.tn.gov/content/dam/tn/revenue/documents/tax_manuals/Industry-Specific-Tax-Manual-Auctioneers-Consignees.pdf), [Tennessee Department of Revenue: Letter ruling 15-02](https://www.tn.gov/content/dam/tn/revenue/documents/rulings/sales/15-02.pdf), [Avalara: Knoxville sales tax rate](https://www.avalara.com/us/en/taxrates/state-rates/tennessee/cities/knoxville.html), [Sales Tax Handbook: Knoxville](https://www.salestaxhandbook.com/tennessee/rates/knoxville). The rate pages are third-party sites.
+>
+> **Verify with:** The Tennessee Department of Revenue, including its guidance for consignees, and an accountant.
+
+### Agreement with Fable Hollow
+
+> **Research (unverified):** General consignment guides say a written agreement should state the commission or fee, who sets prices and discounts, how often sales are paid out, who owns the goods until they sell, an inventory list, how long the arrangement lasts, what happens to unsold goods at the end, returns and markdowns, who bears the loss from theft or damage while the shop has the goods, any required insurance and proof of it, and how either side ends the arrangement. Ownership usually stays with the vendor until the goods sell. The guides found did not cover a monthly rent on top of a share of sales; that would need its own terms.
+>
+> Sources: [LegalZoom: Consignment agreement guide](https://www.legalzoom.com/articles/consignment-agreement-guide), [Shopify: Consignment inventory](https://www.shopify.com/blog/consignment-inventory), [UpCounsel: Consignment store contracts](https://www.upcounsel.com/consignment-store-contracts). These are general business guides, not Tennessee sources.
+>
+> **Verify with:** An attorney who knows Tennessee retail agreements, and Fable Hollow.
+
+### Licenses, name, and insurance
+
+> **Research (unverified):** Search results say Tennessee business tax licenses are issued through the county clerk, and inside Knoxville also through the city. Sources describing the 2023 change put the thresholds at no license below 3,000 dollars of gross sales, a minimal activity license from 3,000 to 100,000 dollars, and a standard license above 100,000 dollars; older pages still show 10,000 dollars. For a sole proprietorship, third-party sources say the business name is registered with the county clerk, not the Secretary of State, while an LLC or corporation registers an assumed name with the Secretary of State; the sources differ on details, and a registered name is not a trademark.
+>
+> Sources: [Tennessee Department of Revenue: Obtain a business license](https://www.tn.gov/revenue/for-businesses/for-new-businesses/licenses-permits-registration.html), [Tennessee Department of Revenue: Business licenses overview (BUS-13)](https://revenue.support.tn.gov/hc/en-us/articles/360057134532-BUS-13-Business-Licenses-Overview), [Knox County Clerk: Minimal activity license reclassification](https://knoxcounty.org:443/clerk/pdfs/MinimalActivityLicenseReclassification.pdf), [City of Knoxville: Business license and tax office](https://knoxvilletn.gov/business/business_license_tax_office), [Nolo: Sole proprietorship in Tennessee](https://nolo.com/legal-encyclopedia/how-establish-sole-proprietorship-tennessee.html), [Tennessee Secretary of State: Assumed name instructions](https://tnbear.tn.gov/Ecommerce/AssumedNameInstr.aspx)
+>
+> **Verify with:** The Knox County Clerk, the City of Knoxville business license office, and the Tennessee Department of Revenue.
+
+> **Research (unverified):** The City of Knoxville Police Department's Inspections Unit says a dealer license under Chapter 16, Article VII of the city code is required for businesses that buy items such as precious metals, jewelry, coins, and electronics, and that pawnshops are exempt from it. Whether a business that buys used records is covered was not found.
+>
+> Sources: [City of Knoxville: Dealer license process](https://knoxvilletn.gov/government/city_departments_offices/police_department/field_operations_bureau/inspections_unit/dealer_license_information)
+>
+> **Verify with:** The Knoxville Police Department Inspections Unit.
+
+> **Research (unverified):** Insurance guides say general liability and vendor liability policies generally exclude the vendor's own property, so stolen or damaged inventory needs separate business property or inland marine coverage. Hosts often ask a vendor for a certificate of insurance, and some require to be named as an additional insured. Whether inventory kept in another business's shop is covered, and whether Fable Hollow's own policy covers it, was not found.
+>
+> Sources: [Alkeme: Vendor liability insurance](https://alkemeins.com/blog/vendor-liability-insurance), [Insurance Canopy: Vendor guide to liability insurance](https://insurancecanopy.com/?p=56008), [Insureon: Vendor certificate of liability insurance](https://www.insureon.com/small-business-insurance/certificate-of-liability-insurance/vendor). These are insurance sellers' guides, not Tennessee sources.
+>
+> **Verify with:** An insurance broker, and Fable Hollow's insurer.
+
+Not researched: whether the pilot shop trades under the future business entity (see [](06-licensing-and-legal.md#business-entity)), and product rules for apparel, patches, and electronics.
+
+### Open questions
+
+- Who collects sales tax on pilot shop sales, Fable Hollow or the owner.
+- Whether the owner needs a sales and use tax account or a business license for the pilot shop.
+- Whether the pilot shop trades under the owner's own name or the future business entity.
+- Whether a used-record seller needs a dealer license in Knoxville.
+- Whether the owner's stock is covered by any policy while it is in Fable Hollow.
+- What a written agreement with Fable Hollow would cover.
+
 ## Leases
 
 The business will lease its space rather than buy. No site is chosen and no lease terms are known.
