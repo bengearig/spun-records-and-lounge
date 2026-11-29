@@ -822,3 +822,13 @@ monthly:
     status: estimate
     source: "Owner's fill-in sheet, 2026-11-27 (D-33)"
     notes: "The same all-in rate on the 500 sq ft the level adds, divided by 12."
+  - id: pilot-shop-rent
+    level: pilot-shop
+    name: "Pilot shop monthly rent"
+    low: 0
+    expected: 0
+    high: 0
+    status: estimate
+    owner_input: true
+    source: "Owner's cost table, 2026-11-28 (D-43)"
+    notes: "A monthly rent for the section of Fable Hollow is expected; the amount is to be determined. A share of sales is also expected. It depends on sales, so it is not counted here."
